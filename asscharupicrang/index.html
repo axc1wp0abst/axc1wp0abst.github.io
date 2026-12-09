@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ass插入pic_图片插入技巧_团队协作图片管理方案</title>
+<meta name="description" content="ass插入pic 提供规范的图片插入与图文排版方法，讲解资源命名、尺寸适配与协作流程，帮助品牌与团队高效完成图片收集、插入与统一管理。">
+<meta name="keywords" content="ass插入pic,图片插入,图文排版,图片管理,协作流程">
+<meta name="author" content="ass插入pic">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.asschurupic.example/">
+<style>
+:root{
+  --primary:#2a5bd7;
+  --primary-dark:#1d3f9e;
+  --primary-soft:#e6edfd;
+  --accent:#f0783c;
+  --accent-soft:#fdece2;
+  --ink:#1b2130;
+  --ink-2:#3f4859;
+  --ink-3:#6b7488;
+  --line:#dde3ef;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(28,52,110,.10);
+  --shadow-sm:0 4px 14px rgba(28,52,110,.08);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;color:var(--ink)}
+h1{font-size:clamp(1.7rem,3.4vw,2.7rem);letter-spacing:.5px}
+h2{font-size:clamp(1.35rem,2.4vw,2rem)}
+h3{font-size:clamp(1.08rem,1.7vw,1.32rem)}
+p{margin:0 0 1em;color:var(--ink-2)}
+ul,ol{margin:0 0 1em;padding-left:1.25em;color:var(--ink-2)}
+li{margin-bottom:.4em}
+.wrap{width:min(100% - 2rem,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--primary);color:#fff;padding:.6rem 1rem;border-radius:0 0 8px 0;z-index:99}
+.skip:focus{left:0}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  border:1px solid transparent;border-radius:999px;cursor:pointer;
+  padding:.68rem 1.35rem;font-size:.95rem;font-weight:600;
+  background:var(--primary);color:#fff;transition:.2s;font-family:inherit;
+}
+.btn:hover{background:var(--primary-dark);text-decoration:none;transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--primary);border-color:var(--primary)}
+.btn.ghost:hover{background:var(--primary-soft);color:var(--primary-dark)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:68px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--ink);letter-spacing:.3px}
+.logo:hover{text-decoration:none;color:var(--primary)}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--primary),#6f91f5);
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:800;
+}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.5rem .8rem;border-radius:9px;color:var(--ink-2);
+  font-size:.93rem;font-weight:500;transition:.18s;
+}
+.nav a:hover,.nav a[aria-current="true"]{background:var(--primary-soft);color:var(--primary-dark);text-decoration:none}
+.header-cta{display:flex;align-items:center;gap:.5rem}
+.menu-toggle{
+  display:none;margin-left:auto;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1.1rem;cursor:pointer;color:var(--ink-2);
+}
+.menu-toggle:focus-visible{outline:3px solid var(--accent)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(240,120,60,.16),transparent 60%),
+    radial-gradient(800px 400px at 8% 110%,rgba(42,91,215,.16),transparent 60%),
+    linear-gradient(180deg,#ffffff,#f2f6ff);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding:3.4rem 0 3.6rem}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700;
+  color:var(--primary-dark);background:var(--primary-soft);border-radius:999px;
+  padding:.34rem .9rem;margin-bottom:1rem;letter-spacing:.4px;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero p.lead{font-size:clamp(1rem,1.35vw,1.13rem);color:var(--ink-2);max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem;padding-top:1.4rem;border-top:1px dashed var(--line)}
+.hero-stats div strong{display:block;font-size:1.45rem;color:var(--primary-dark);line-height:1.2}
+.hero-stats div span{font-size:.82rem;color:var(--ink-3)}
+.hero-art{position:relative}
+.hero-art img{border-radius:22px;box-shadow:var(--shadow);border:1px solid #fff}
+.hero-badge{
+  position:absolute;right:-8px;bottom:-14px;background:#fff;border-radius:14px;
+  box-shadow:var(--shadow-sm);padding:.7rem 1rem;font-size:.82rem;color:var(--ink-2);
+  border:1px solid var(--line);max-width:78%;
+}
+.hero-badge strong{color:var(--primary-dark)}
+
+/* Sections */
+section{padding:3.6rem 0}
+.section-head{max-width:70ch;margin-bottom:2rem}
+.section-head .kicker{font-size:.8rem;font-weight:800;letter-spacing:2px;color:var(--accent);text-transform:uppercase;display:block;margin-bottom:.5rem}
+.section-head h2{margin-bottom:.5rem}
+.section-head p{color:var(--ink-3);margin:0}
+
+.card-grid{display:grid;gap:1.35rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow-sm);transition:.22s;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8d6f7}
+.card .icon{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:var(--primary-soft);color:var(--primary-dark);font-size:1.2rem;font-weight:800;margin-bottom:.9rem;
+}
+.card:nth-child(2n) .icon{background:var(--accent-soft);color:#b4491a}
+.card h3{font-size:1.08rem;margin-bottom:.45rem}
+.card p{font-size:.94rem;color:var(--ink-3);margin-bottom:0}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.25rem;
+  position:relative;box-shadow:var(--shadow-sm);transition:.2s;
+}
+.step:hover{border-color:var(--primary);transform:translateY(-3px)}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  display:block;font-size:1.5rem;font-weight:800;color:var(--primary);opacity:.55;margin-bottom:.4rem;
+}
+.step h3{font-size:1rem;margin-bottom:.35rem}
+.step p{font-size:.9rem;color:var(--ink-3);margin:0}
+
+/* Showcase */
+.showcase{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem 1rem;
+  font-size:.87rem;color:var(--ink-2);cursor:pointer;transition:.18s;font-family:inherit;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary-dark)}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.shot{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:.22s;
+}
+.shot:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8d6f7}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.shot .shot-body{padding:1.05rem 1.15rem 1.2rem}
+.shot h3{font-size:1rem;margin-bottom:.3rem}
+.shot p{font-size:.88rem;color:var(--ink-3);margin-bottom:.75rem}
+.tagline{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{font-size:.74rem;background:var(--primary-soft);color:var(--primary-dark);border-radius:999px;padding:.18rem .6rem;font-weight:600}
+.shot .actions{display:flex;gap:.6rem;align-items:center;margin-top:.9rem;flex-wrap:wrap}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.36rem .8rem;font-size:.82rem;color:var(--ink-2);cursor:pointer;
+  transition:.18s;font-family:inherit;
+}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary-dark);background:var(--primary-soft)}
+.icon-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#b4491a;font-weight:700}
+.empty-note{display:none;color:var(--ink-3);font-size:.95rem;padding:1rem 0}
+.empty-note.show{display:block}
+
+/* Knowledge */
+.knowledge{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:start}
+.prose-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem 1.7rem 1.2rem;box-shadow:var(--shadow-sm)}
+.prose-box h3{font-size:1.12rem}
+.prose-box h3:not(:first-child){margin-top:1.5rem}
+.callout{
+  border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;
+  padding:1rem 1.15rem;margin:1.2rem 0;font-size:.93rem;color:#7a3a16;
+}
+.callout strong{color:#b4491a}
+.faq-list{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow-sm)}
+.faq-item + .faq-item{border-top:1px solid var(--line)}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  background:#fff;border:0;padding:1.05rem 1.25rem;font-size:.98rem;font-weight:600;
+  color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;transition:.18s;
+}
+.faq-q:hover{background:var(--primary-soft);color:var(--primary-dark)}
+.faq-q .mark{font-size:1.25rem;color:var(--primary);transition:transform .25s;flex:0 0 auto}
+.faq-q[aria-expanded="true"] .mark{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#fbfcff}
+.faq-a p{margin:0;padding:0 1.25rem 1.1rem;font-size:.92rem;color:var(--ink-3)}
+
+/* Stats band */
+.band{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;border-radius:22px;padding:2.4rem 2rem;box-shadow:var(--shadow)}
+.band h2{color:#fff}
+.band p{color:#dbe5ff}
+.band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:1.6rem}
+.band-grid div{border-left:2px solid rgba(255,255,255,.35);padding-left:1rem}
+.band-grid strong{display:block;font-size:1.6rem;line-height:1.2}
+.band-grid span{font-size:.85rem;color:#dbe5ff}
+
+/* People / voices */
+.voice{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.quote{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:.9rem;
+}
+.quote p{font-size:.95rem;color:var(--ink-2);margin:0}
+.quote .who{display:flex;align-items:center;gap:.7rem;margin-top:auto}
+.quote .who img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.quote .who b{display:block;font-size:.9rem}
+.quote .who span{font-size:.78rem;color:var(--ink-3)}
+
+/* CTA */
+.cta-box{
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:2.4rem;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;box-shadow:var(--shadow);
+}
+.cta-form{display:flex;flex-direction:column;gap:.8rem}
+.cta-form input{
+  width:100%;padding:.75rem 1rem;border:1px solid var(--line);border-radius:11px;
+  font-size:.95rem;font-family:inherit;color:var(--ink);background:#fbfcff;
+}
+.cta-form input:focus{border-color:var(--primary);background:#fff}
+.cta-form .hint{font-size:.8rem;color:var(--ink-3);margin:0}
+.form-msg{font-size:.85rem;color:var(--primary-dark);font-weight:600;min-height:1.2em}
+
+/* Footer */
+.site-footer{background:#151b2b;color:#c9d2e6;padding:3rem 0 1.5rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:.95rem;letter-spacing:.5px;margin-bottom:.8rem}
+.site-footer p{color:#9aa6c0;font-size:.88rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.45rem}
+.site-footer a{color:#c9d2e6;font-size:.88rem}
+.site-footer a:hover{color:#fff}
+.footer-logo{display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:800;margin-bottom:.7rem}
+.footer-bottom{
+  border-top:1px solid #2a3348;margin-top:2rem;padding-top:1.2rem;
+  display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.8rem;color:#8b97b3;
+}
+.footer-bottom a{color:#8b97b3}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,24px);
+  background:#1b2130;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.87rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.28s;z-index:200;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-back{
+  position:fixed;inset:0;background:rgba(20,28,48,.55);display:none;place-items:center;
+  padding:1rem;z-index:300;backdrop-filter:blur(2px);
+}
+.modal-back.open{display:grid}
+.modal{
+  background:#fff;border-radius:18px;max-width:460px;width:100%;padding:1.8rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.28);animation:pop .22s ease;
+}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{margin-bottom:.5rem}
+.modal p{font-size:.92rem;color:var(--ink-3)}
+.modal .modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem;flex-wrap:wrap}
+.modal label{display:block;font-size:.85rem;color:var(--ink-2);margin:.8rem 0 .3rem;font-weight:600}
+.modal input,.modal textarea{
+  width:100%;padding:.65rem .85rem;border:1px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:.9rem;color:var(--ink);background:#fbfcff;
+}
+.modal textarea{resize:vertical;min-height:88px}
+
+.to-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--primary);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:120;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--primary-dark)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;padding:2.6rem 0 3rem}
+  .hero-art{order:-1;max-width:620px}
+  .g4,.band-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .gallery,.voice{grid-template-columns:repeat(2,1fr)}
+  .knowledge,.cta-box{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav ul{gap:0}
+  .nav a{padding:.5rem .55rem;font-size:.88rem}
+}
+@media (max-width:768px){
+  html{font-size:15.5px}
+  .header-inner{min-height:62px}
+  .menu-toggle{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.6rem 1rem 1rem;
+  }
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.15rem}
+  .nav a{padding:.7rem .8rem;font-size:.95rem}
+  .header-cta{display:none}
+  .g3,.g2,.g4,.gallery,.voice,.steps,.band-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .hero-stats div strong{font-size:1.25rem}
+  section{padding:2.6rem 0}
+  .band{padding:1.8rem 1.4rem}
+  .cta-box{padding:1.6rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.6rem}
+  .prose-box{padding:1.3rem 1.2rem 1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="ass插入pic 首页">
+      <span class="logo-mark" aria-hidden="true">AP</span>
+      <span>ass插入pic</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">☰ 菜单</button>
+    <nav class="nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#concept">核心方法</a></li>
+        <li><a href="#flow">插入流程</a></li>
+        <li><a href="#showcase">案例图集</a></li>
+        <li><a href="#knowledge">图文知识</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入协作</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <a class="btn ghost" href="#showcase">浏览图集</a>
+      <a class="btn" href="#join">提交需求</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>图片插入与图文排版协作方案</span>
+        <h1 id="hero-title">ass插入pic：让图片插入更快、更准、更统一</h1>
+        <p class="lead">围绕 ass插入pic 的核心诉求，我们把图片收集、尺寸适配、位置插入与版本同步串成一条清晰的工作线。无论是品牌官网的图文段落，还是团队协作文档里的示例配图，都能在统一规范下完成插入与复查。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#flow">了解插入流程</a>
+          <a class="btn ghost" href="#showcase">查看案例图集</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>6 步</strong><span>标准插入流程</span></div>
+          <div><strong>3 类</strong><span>图片尺寸规范</span></div>
+          <div><strong>24h</strong><span>协作响应节拍</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70" alt="团队在明亮办公空间讨论图片插入与图文排版方案" width="900" height="640" loading="eager">
+        <div class="hero-badge"><strong>插入前先对齐</strong><br>图片比例、位置与版本一次说清，后续少返工。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Concept -->
+  <section id="concept" aria-labelledby="concept-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Core Method</span>
+        <h2 id="concept-title">ass插入pic 的三个核心原则</h2>
+        <p>图片不是装饰，而是信息的一部分。让每一次插入都有依据，是 ass插入pic 方案落地的前提。</p>
+      </div>
+      <div class="card-grid g3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">01</div>
+          <h3>先定位置，再定图片</h3>
+          <p>图文结构确定后再挑选素材，能避免图片与段落语义错位。插入前标注占位区尺寸与对齐方式，图片进入版面后不会打乱行距与段落节奏。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">02</div>
+          <h3>尺寸与清晰度并重</h3>
+          <p>同一版面内主张统一比例，横图、竖图、方图分别设上限。导出时兼顾清晰度与加载速度，插入后的图片不会因压缩过度而失去细节。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">03</div>
+          <h3>命名可追溯，版本可回退</h3>
+          <p>图片文件按「栏目-用途-序号」命名，插入位置记录在流程图里。任何一次替换都能找到原始素材，协作成员不必反复确认版本。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flow -->
+  <section id="flow" aria-labelledby="flow-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Workflow</span>
+        <h2 id="flow-title">一次规范的图片插入要走完六步</h2>
+        <p>从需求确认到最终复查，每一步都有明确产出，图片插入不再是凭手感完成的动作。</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>明确图意</h3><p>用一句话写清图片要说明什么，避免同一段里出现多张同义图。</p></div>
+        <div class="step"><h3>采集素材</h3><p>按主题建文件夹，原图与压缩图分开存放，保留拍摄或设计源文件。</p></div>
+        <div class="step"><h3>裁切适配</h3><p>根据占位区比例裁切，主体居中，边缘预留安全区，防止文字压图。</p></div>
+        <div class="step"><h3>插入定位</h3><p>在段落之间插入图片，控制上下留白，确保图文间距统一。</p></div>
+        <div class="step"><h3>标注说明</h3><p>补写替代文字与图注，说明图片内容与所在版面的关系。</p></div>
+        <div class="step"><h3>复查同步</h3><p>检查移动端显示与加载表现，确认无误后归档并同步协作成员。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase -->
+  <section id="showcase" class="showcase" aria-labelledby="showcase-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Gallery</span>
+        <h2 id="showcase-title">不同场景下的图片插入案例</h2>
+        <p>点击标签筛选案例，查看图片插入在具体版面中的处理方式。喜欢某个案例可以点赞，数字会实时更新。</p>
+      </div>
+      <div class="filters" role="group" aria-label="案例标签筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部案例</button>
+        <button class="chip" data-filter="web" aria-pressed="false">官网图文</button>
+        <button class="chip" data-filter="doc" aria-pressed="false">协作文档</button>
+        <button class="chip" data-filter="social" aria-pressed="false">社交配图</button>
+      </div>
+      <div class="gallery" id="gallery">
+        <article class="shot" data-cat="web">
+          <img src="https://images.unsplash.com/photo-1481487196290-c152efe083f5?auto=format&fit=crop&w=720&q=65" alt="品牌官网首屏图片插入示例，横幅图与标题区域对齐" width="720" height="450" loading="lazy">
+          <div class="shot-body">
+            <h3>首屏横幅插入</h3>
+            <p>横幅图放在标题下方，控制高度不超过首屏三分之一，保持文字可读。</p>
+            <div class="tagline"><span class="tag">官网图文</span><span class="tag">横幅</span></div>
+            <div class="actions">
+              <button class="icon-btn like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="num">128</span></button>
+              <button class="icon-btn copy-btn" data-label="首屏横幅插入案例">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="shot" data-cat="doc">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=720&q=65" alt="协作文档中插入流程图与说明文字的对齐示例" width="720" height="450" loading="lazy">
+          <div class="shot-body">
+            <h3>文档流程插图</h3>
+            <p>流程步骤之间插入示意图，图注与步骤编号呼应，读者不必来回翻页。</p>
+            <div class="tagline"><span class="tag">协作文档</span><span class="tag">流程</span></div>
+            <div class="actions">
+              <button class="icon-btn like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="num">96</span></button>
+              <button class="icon-btn copy-btn" data-label="文档流程插图案例">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="shot" data-cat="social">
+          <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=720&q=65" alt="社交平台配图插入示例，方形图片与文字说明搭配" width="720" height="450" loading="lazy">
+          <div class="shot-body">
+            <h3>方形配图插入</h3>
+            <p>社交场景多用方图，插入时保留主体居中，边缘留出安全区避免裁切。</p>
+            <div class="tagline"><span class="tag">社交配图</span><span class="tag">方图</span></div>
+            <div class="actions">
+              <button class="icon-btn like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="num">215</span></button>
+              <button class="icon-btn copy-btn" data-label="方形配图插入案例">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="shot" data-cat="web">
+          <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=720&q=65" alt="官网内容区块中图文左右分栏的图片插入示例" width="720" height="450" loading="lazy">
+          <div class="shot-body">
+            <h3>图文左右分栏</h3>
+            <p>桌面端左右并排，移动端自动堆叠，图片始终占满容器宽度不溢出。</p>
+            <div class="tagline"><span class="tag">官网图文</span><span class="tag">分栏</span></div>
+            <div class="actions">
+              <button class="icon-btn like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="num">174</span></button>
+              <button class="icon-btn copy-btn" data-label="图文左右分栏案例">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="shot" data-cat="doc">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=720&q=65" alt="会议记录文档中插入白板照片与要点摘要的示例" width="720" height="450" loading="lazy">
+          <div class="shot-body">
+            <h3>会议纪要插图</h3>
+            <p>白板照片插入在要点摘要之后，图注标明日期，方便后续追溯讨论内容。</p>
+            <div class="tagline"><span class="tag">协作文档</span><span class="tag">纪要</span></div>
+            <div class="actions">
+              <button class="icon-btn like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="num">83</span></button>
+              <button class="icon-btn copy-btn" data-label="会议纪要插图案例">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="shot" data-cat="social">
+          <img src="https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&w=720&q=65" alt="品牌活动宣传图中人物与文字插入位置示意" width="720" height="450" loading="lazy">
+          <div class="shot-body">
+            <h3>活动宣传拼图</h3>
+            <p>多图拼合时统一间距与圆角，插入位置遵循阅读顺序，避免视觉跳跃。</p>
+            <div class="tagline"><span class="tag">社交配图</span><span class="tag">拼图</span></div>
+            <div class="actions">
+              <button class="icon-btn like-btn" aria-pressed="false"><span class="heart">♡</span> <span class="num">141</span></button>
+              <button class="icon-btn copy-btn" data-label="活动宣传拼图案例">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">当前标签下暂无更多案例，试试切换到「全部案例」。</p>
+    </div>
+  </section>
+
+  <!-- Knowledge -->
+  <section id="knowledge" aria-labelledby="knowledge-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Insight</span>
+        <h2 id="knowledge-title">把图片插入做对，图文才真正成立</h2>
+        <p>图片插入不是一次点击，而是一套关于语义、比例与协作的判断。以下三块内容值得反复对照。</p>
+      </div>
+      <div class="knowledge">
+        <div class="prose-box">
+          <h3>插入位置决定了阅读顺序</h3>
+          <p>读者对图文的注意力遵循自上而下的顺序。如果图片插在论点之前，读者会先看到画面、再读解释，理解成本反而更高。更稳妥的做法是把图片放在对应段落之后，让文字先给出结论，图片再用画面补足细节。</p>
+          <p>ass插入pic 在官网图文中的常见处理是：标题—导语—图片—展开说明。这样既保证首屏信息完整，也让图片承接上文，而不是打断阅读。</p>
+          <h3>比例统一比数量更重要</h3>
+          <p>同一页面中出现三种以上的图片比例，版式会显得松散。建议按内容类型固定比例：横幅用 16:9，内容图用 4:3，人物头像用 1:1。插入前统一裁切，后期维护时替换图片也不会破坏版面节奏。</p>
+          <div class="callout"><strong>小提示：</strong>插入图片前先写出替代文字草案，往往能反向检验这张图是否必要。如果一句话说不清图片内容，说明它与段落主题的关联还不够紧。</div>
+          <h3>协作中的插入记录要留痕</h3>
+          <p>多人协作时，图片插入最容易出现「谁替换了原图」的问题。把插入动作写进协作记录，注明替换原因与时间，后续复盘时可以快速定位。图片文件保留原始版本，压缩版另存，避免原始素材被覆盖。</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:.8rem">常见问答</h3>
+          <div class="faq-list" id="faqList">
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">图片插入后模糊怎么办？<span class="mark" aria-hidden="true">+</span></button>
+              <div class="faq-a"><p>先确认导出尺寸是否低于展示区域的两倍，再检查是否被二次压缩。建议保留一份高清原图，插入时使用压缩版，替换时不会降低整体清晰度。</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">一张图能说明多个要点吗？<span class="mark" aria-hidden="true">+</span></button>
+              <div class="faq-a"><p>可以，但需要在图注中标明阅读顺序。如果要点之间没有空间关系，拆成两张图会更容易理解，也更利于移动端展示。</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">移动端图片总是溢出容器？<span class="mark" aria-hidden="true">+</span></button>
+              <div class="faq-a"><p>检查图片是否设置了最大宽度约束。统一给图片加最大宽度百分之百、高度自适应，并确认父容器没有固定像素宽度，基本可以解决溢出问题。</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">插入图片影响加载速度吗？<span class="mark" aria-hidden="true">+</span></button>
+              <div class="faq-a"><p>会。控制单张图片体积、按展示尺寸导出、非首屏图片延迟加载，是三个最直接的手段。图片插入数量与页面性能之间需要平衡。</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">如何统一多人插入的图注风格？<span class="mark" aria-hidden="true">+</span></button>
+              <div class="faq-a"><p>先定图注模板：说明对象、时间或来源，三者按固定顺序排列。模板确定后写进协作规范，插入时照填即可，风格自然统一。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band -->
+  <section aria-labelledby="band-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="band">
+        <h2 id="band-title">图片插入的日常节拍</h2>
+        <p>把插入动作拆解成可度量的节点，团队协作就有了共同的节奏。</p>
+        <div class="band-grid">
+          <div><strong>2 小时</strong><span>素材采集到裁切完成</span></div>
+          <div><strong>40 分钟</strong><span>单篇图文插入与图注</span></div>
+          <div><strong>15 分钟</strong><span>移动端显示复查</span></div>
+          <div><strong>1 次</strong><span>归档与版本同步</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voices -->
+  <section aria-labelledby="voices-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Voices</span>
+        <h2 id="voices-title">来自协作一线的反馈</h2>
+        <p>不同角色对图片插入的关注点各不相同，但都指向同一件事：减少返工。</p>
+      </div>
+      <div class="voice">
+        <article class="quote">
+          <p>“以前每次替换图片都要重新对齐，现在占位区比例固定，插入完直接就能用，检查时间少了一半。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=60" alt="品牌内容负责人林晓的头像" width="42" height="42" loading="lazy">
+            <div><b>林晓</b><span>品牌内容负责人</span></div>
+          </div>
+        </article>
+        <article class="quote">
+          <p>“图注模板统一之后，文档里的图片说明不再各写各的，读者读起来也顺畅很多。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=60" alt="项目协作经理陈默的头像" width="42" height="42" loading="lazy">
+            <div><b>陈默</b><span>项目协作经理</span></div>
+          </div>
+        </article>
+        <article class="quote">
+          <p>“移动端预览这一步不能省。很多图片在桌面端看着没问题，缩小之后才发现主体被裁掉了。”</p>
+          <div class="who">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&q=60" alt="前端开发周宁的头像" width="42" height="42" loading="lazy">
+            <div><b>周宁</b><span>前端开发</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section id="join" aria-labelledby="join-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <h2 id="join-title" style="margin-bottom:.5rem">提交你的图片插入需求</h2>
+          <p style="color:var(--ink-3);margin-bottom:1rem">留下邮箱与需求说明，我们会按主题整理插入建议，并在两个工作日内反馈。所有提交仅用于协作沟通，不做他用。</p>
+          <ul style="font-size:.9rem">
+            <li>附上图片主题与预期版面位置</li>
+            <li>注明是官网图文、协作文档还是社交配图</li>
+            <li>如需替换现有图片，请说明原图编号</li>
+          </ul>
+        </div>
+        <form class="cta-form" id="joinForm" novalidate>
+          <label for="email" style="font-size:.85rem;font-weight:600;color:var(--ink-2)">邮箱</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+          <label for="need" style="font-size:.85rem;font-weight:600;color:var(--ink-2)">需求说明</label>
+          <textarea id="need" name="need" rows="3" placeholder="例如：官网产品页需要插入三张 4:3 场景图，放在段落之后。" style="padding:.7rem .9rem;border:1px solid var(--line);border-radius:11px;font-family:inherit;font-size:.92rem;background:#fbfcff;color:var(--ink);resize:vertical"></textarea>
+          <button class="btn" type="submit">提交需求</button>
+          <p class="hint">提交后会收到一封确认邮件，请注意查收。</p>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="logo-mark" aria-hidden="true">AP</span> ass插入pic</div>
+        <p>专注图片插入与图文排版的协作方案，帮助品牌与团队把每一张图放在正确的位置上。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#concept">核心方法</a></li>
+          <li><a href="#flow">插入流程</a></li>
+          <li><a href="#showcase">案例图集</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>知识内容</h3>
+        <ul>
+          <li><a href="#knowledge">图文知识</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#join">提交需求</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>协作说明</h3>
+        <ul>
+          <li><a href="#flow">插入规范</a></li>
+          <li><a href="#knowledge">比例建议</a></li>
+          <li><a href="#join">联系反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ass插入pic 图文协作方案 · 内容仅用于展示图片插入方法</span>
+      <span><a href="#top">回到顶部</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">复制成功</h3>
+    <p id="modalText">案例链接已复制到剪贴板。</p>
+    <div class="modal-actions">
+      <button class="btn ghost" type="button" id="modalClose">知道了</button>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.asschurupic.example/#website",
+      "url":"https://www.asschurupic.example/",
+      "name":"ass插入pic",
+      "description":"ass插入pic 提供图片插入与图文排版的协作方法与案例图集。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.asschurupic.example/#org",
+      "name":"ass插入pic",
+      "url":"https://www.asschurupic.example/",
+      "description":"专注图片插入、图文排版与协作流程的品牌内容团队。",
+      "logo":"https://www.asschurupic.example/logo.png"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"图片插入后模糊怎么办？","acceptedAnswer":{"@type":"Answer","text":"先确认导出尺寸是否低于展示区域的两倍，再检查是否被二次压缩，保留高清原图并使用压缩版插入。"}},
+        {"@type":"Question","name":"一张图能说明多个要点吗？","acceptedAnswer":{"@type":"Answer","text":"可以，但需在图注中标明阅读顺序；要点之间没有空间关系时拆成两张图更易理解。"}},
+        {"@type":"Question","name":"移动端图片总是溢出容器？","acceptedAnswer":{"@type":"Answer","text":"统一设置图片最大宽度百分之百、高度自适应，并确认父容器没有固定像素宽度。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  // Mobile nav
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('siteNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '✕ 收起' : '☰ 菜单';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '☰ 菜单';
+    }
+  });
+
+  // Gallery filter
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var emptyNote = document.getElementById('emptyNote');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var f = chip.getAttribute('data-filter');
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      var visible = 0;
+      shots.forEach(function(s){
+        var show = (f === 'all' || s.getAttribute('data-cat') === f);
+        s.style.display = show ? '' : 'none';
+        if(show) visible++;
+      });
+      emptyNote.classList.toggle('show', visible === 0);
+    });
+  });
+
+  // Likes
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var heart = btn.querySelector('.heart');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var liked = btn.getAttribute('aria-pressed') === 'true';
+      if(liked){
+        n = Math.max(0, n - 1);
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('liked');
+        heart.textContent = '♡';
+        showToast('已取消点赞');
+      }else{
+        n = n + 1;
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('liked');
+        heart.textContent = '♥';
+        showToast('感谢点赞，已记录');
+      }
+      numEl.textContent = n;
+    });
+  });
+
+  // Copy link with modal
+  var modalBack = document.getElementById('modalBack');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  var modalClose = document.getElementById('modalClose');
+  function openModal(title, text){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalBack.classList.add('open');
+    modalClose.focus();
+  }
+  function closeModal(){
+    modalBack.classList.remove('open');
+  }
+  modalClose.addEventListener('click', closeModal);
+  modalBack.addEventListener('click', function(e){
+    if(e.target === modalBack) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalBack.classList.contains('open')) closeModal();
+  });
+
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var label = btn.getAttribute('data-label') || '案例';
+      var link = location.origin + location.pathname + '#showcase';
+      function done(){
+        showToast('链接已复制');
+        openModal('复制成功', label + ' 的链接已复制，可直接分享给协作成员。');
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){
+          openModal('复制提示', '当前浏览器不支持自动复制，可手动复制地址栏链接分享。');
+        });
+      }else{
+        openModal('复制提示', '当前浏览器不支持自动复制，可手动复制地址栏链接分享。');
+      }
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.faq-q').forEach(function(other){
+        if(other !== q){
+          other.setAttribute('aria-expanded','false');
+          other.nextElementSibling.style.maxHeight = '0px';
+        }
+      });
+      if(expanded){
+        q.setAttribute('aria-expanded','false');
+        q.nextElementSibling.style.maxHeight = '0px';
+      }else{
+        q.setAttribute('aria-expanded','true');
+        var a = q.nextElementSibling;
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Form
+  var form = document.getElementById('joinForm');
+  var formMsg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('email');
+    var need = document.getElementById('need');
+    var val = email.value.trim();
+    if(!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){
+      formMsg.textContent = '请填写有效的邮箱地址。';
+      formMsg.style.color = '#b4491a';
+      email.focus();
+      return;
+    }
+    if(need.value.trim().length < 4){
+      formMsg.textContent = '请简单说明图片插入需求，至少 4 个字。';
+      formMsg.style.color = '#b4491a';
+      need.focus();
+      return;
+    }
+    formMsg.textContent = '已收到你的需求，我们会在两个工作日内回复。';
+    formMsg.style.color = 'var(--primary-dark)';
+    form.reset();
+    showToast('需求已提交');
+  });
+
+  // Back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Nav current highlight
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var id = entry.target.getAttribute('id');
+          navLinks.forEach(function(a){
+            a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false');
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
